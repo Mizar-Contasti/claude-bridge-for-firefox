@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="logTitle">Activity log</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="page wide">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="brand">
+        <img src="icons/on.svg" alt="">
+        <div>
+          <div class="brand-sub" data-i18n="extName">Claude Bridge for Firefox</div>
+          <h1 data-i18n="logTitle">Activity log</h1>
+        </div>
+      </div>
+    </header>
+    <p class="lead" data-i18n="logLead"></p>
+
+    <div class="toolbar">
+      <label for="filter" data-i18n="logFilterLabel">Show</label>
+      <select id="filter">
+        <option value="all" data-i18n="logFilterAll">All</option>
+        <option value="problems" data-i18n="logFilterProblems">Blocked or failed</option>
+      </select>
+      <span class="spacer"></span>
+      <button id="refresh" class="btn" type="button" data-i18n="logRefresh">Refresh</button>
+      <button id="clear" class="btn danger" type="button" data-i18n="logClear">Clear log…</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="table">
+        <caption class="visually-hidden" data-i18n="logCaption"></caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="logColTime">Time</th>
+            <th scope="col" data-i18n="logColAction">Action</th>
+            <th scope="col" data-i18n="logColDetails">Details</th>
+            <th scope="col" data-i18n="logColResult">Result</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>
+        <h2 id="emptyTitle" data-i18n="logEmptyTitle">No activity yet</h2>
+        <p id="emptyBody" class="muted" data-i18n="logEmptyBody"></p>
+      </div>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="log.js"></script>
+</body>
+</html>

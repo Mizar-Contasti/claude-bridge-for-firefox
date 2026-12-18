@@ -1,0 +1,354 @@
+{
+  "extName": {
+    "message": "Claude Bridge for Firefox",
+    "description": "Add-on name. Keep “Claude Code” as is (product name)."
+  },
+  "extShortName": {
+    "message": "Claude Bridge"
+  },
+  "extDescription": {
+    "message": "Let Claude Code use the Firefox tabs you choose, via a bridge on your own computer. Independent project, not made by Anthropic.",
+    "description": "Max 132 characters. Must say it is independent and not made by Anthropic."
+  },
+  "actionTitleOff": {
+    "message": "Claude Bridge: paused"
+  },
+  "actionTitleOn": {
+    "message": "Claude Bridge: Claude is connected"
+  },
+  "actionTitleWaiting": {
+    "message": "Claude Bridge: on, waiting for Claude Code"
+  },
+  "actionTitleProblem": {
+    "message": "Claude Bridge: needs your attention"
+  },
+  "indicatorLabel": {
+    "message": "Claude is using this tab",
+    "description": "Badge shown on web pages while Claude controls the tab."
+  },
+  "popupTitle": {
+    "message": "Claude Bridge"
+  },
+  "popupSubtitle": {
+    "message": "for Claude Code"
+  },
+  "toggleLabel": {
+    "message": "Let Claude use Firefox"
+  },
+  "stateOffTitle": {
+    "message": "Paused"
+  },
+  "stateOffBody": {
+    "message": "Claude can’t see or do anything in Firefox. Turn it on when you need it."
+  },
+  "stateConnectedTitle": {
+    "message": "Connected"
+  },
+  "stateConnectedBody": {
+    "message": "Claude can act in the tabs you allow. They show an orange frame while it works."
+  },
+  "stateConnectingTitle": {
+    "message": "Connecting…"
+  },
+  "stateConnectingBody": {
+    "message": "Looking for the bridge on this computer."
+  },
+  "stateNoBridgeTitle": {
+    "message": "Waiting for Claude Code"
+  },
+  "stateNoBridgeBody": {
+    "message": "The bridge starts with Claude Code. Open Claude Code and this connects by itself."
+  },
+  "stateNoTokenTitle": {
+    "message": "Add your bridge token"
+  },
+  "stateNoTokenBody": {
+    "message": "Firefox needs the token from the bridge before it can connect."
+  },
+  "stateAuthFailedTitle": {
+    "message": "Token not accepted"
+  },
+  "stateAuthFailedBody": {
+    "message": "The bridge rejected this token. Copy it again and paste it in Settings."
+  },
+  "stateNoScopeTitle": {
+    "message": "Choose what Claude can use"
+  },
+  "stateNoScopeBody": {
+    "message": "The tab or window you picked before is closed."
+  },
+  "actionOpenSettings": {
+    "message": "Open Settings"
+  },
+  "actionSetupGuide": {
+    "message": "Setup guide"
+  },
+  "actionUseThisTab": {
+    "message": "Use this tab"
+  },
+  "scopeLegend": {
+    "message": "Claude can use"
+  },
+  "scopeTab": {
+    "message": "This tab",
+    "description": "Short label in a 3-option segmented control; keep it short."
+  },
+  "scopeWindow": {
+    "message": "This window",
+    "description": "Short label in a 3-option segmented control; keep it short."
+  },
+  "scopeAll": {
+    "message": "All tabs",
+    "description": "Short label in a 3-option segmented control; keep it short."
+  },
+  "scopeTabHint": {
+    "message": "Only this tab, plus tabs Claude opens from it."
+  },
+  "scopeWindowHint": {
+    "message": "Every tab in this window, including new ones."
+  },
+  "scopeAllHint": {
+    "message": "Every tab in every window of this profile."
+  },
+  "scopeCount": {
+    "message": "Tabs Claude can use: $1",
+    "description": "$1 is a number of tabs."
+  },
+  "scopeProtectedTab": {
+    "message": "This page is protected, so Claude can’t use it. Open a normal website first."
+  },
+  "guardTitle": {
+    "message": "Always off-limits"
+  },
+  "guardBody": {
+    "message": "Password fields, one-time codes, card numbers, password managers and Firefox’s own pages."
+  },
+  "permTitle": {
+    "message": "Website access is off"
+  },
+  "permBody": {
+    "message": "Without it, Claude can’t read pages or take screenshots."
+  },
+  "permButton": {
+    "message": "Allow website access"
+  },
+  "navLog": {
+    "message": "Activity log"
+  },
+  "navSettings": {
+    "message": "Settings"
+  },
+  "optionsTitle": {
+    "message": "Settings"
+  },
+  "optionsLead": {
+    "message": "Claude Bridge connects this Firefox profile to Claude Code through a small bridge that runs on your computer and listens only on 127.0.0.1. Nothing is sent to any other server."
+  },
+  "disclaimer": {
+    "message": "Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic."
+  },
+  "connTitle": {
+    "message": "Connection"
+  },
+  "connStatusLabel": {
+    "message": "Status:"
+  },
+  "setupStep1": {
+    "message": "Install the bridge and register it with Claude Code."
+  },
+  "setupStep1Link": {
+    "message": "Open the setup guide"
+  },
+  "setupStep2a": {
+    "message": "Show your token: in the bridge folder, run"
+  },
+  "setupStep3": {
+    "message": "Paste the token below and save."
+  },
+  "tokenLabel": {
+    "message": "Bridge token"
+  },
+  "tokenHelp": {
+    "message": "Keeps other programs from using the bridge. Stored only in this Firefox profile."
+  },
+  "tokenPlaceholder": {
+    "message": "Paste the token here"
+  },
+  "tokenShow": {
+    "message": "Show"
+  },
+  "tokenHide": {
+    "message": "Hide"
+  },
+  "portLabel": {
+    "message": "Port"
+  },
+  "portHelp": {
+    "message": "Only change it if you changed it in the bridge. Default: 18777."
+  },
+  "portError": {
+    "message": "Use a number between 1024 and 65535."
+  },
+  "profileTitle": {
+    "message": "This profile"
+  },
+  "profileLabel": {
+    "message": "Profile name"
+  },
+  "profileHelp": {
+    "message": "Helps Claude tell your Firefox profiles apart, for example “Work” or “Personal”."
+  },
+  "profilePlaceholder": {
+    "message": "Work"
+  },
+  "blockedTitle": {
+    "message": "Blocked sites"
+  },
+  "blockedLabel": {
+    "message": "Extra sites Claude must never open"
+  },
+  "blockedHelp": {
+    "message": "One domain per line. Subdomains are included."
+  },
+  "blockedPlaceholder": {
+    "message": "bank.example.com"
+  },
+  "builtinSummary": {
+    "message": "Always blocked, whatever you set here"
+  },
+  "builtinPages": {
+    "message": "Firefox’s own pages (about:, settings, add-ons, saved passwords), pages of other extensions (including password managers), local files, and these sites:"
+  },
+  "builtinFields": {
+    "message": "On every page: password fields, one-time codes and card numbers are never read or typed into."
+  },
+  "save": {
+    "message": "Save changes"
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "savedReconnect": {
+    "message": "Saved. Reconnecting…"
+  },
+  "privacyTitle": {
+    "message": "Privacy"
+  },
+  "privacyBody": {
+    "message": "This extension collects no data. It has no analytics and talks only to the bridge on 127.0.0.1. The activity log stays in this profile."
+  },
+  "sourceLink": {
+    "message": "Source code and help"
+  },
+  "logTitle": {
+    "message": "Activity log"
+  },
+  "logLead": {
+    "message": "The last 500 actions in this profile, newest first. The bridge also keeps its own log on your computer."
+  },
+  "logFilterAll": {
+    "message": "All"
+  },
+  "logFilterProblems": {
+    "message": "Blocked or failed"
+  },
+  "logFilterLabel": {
+    "message": "Show"
+  },
+  "logRefresh": {
+    "message": "Refresh"
+  },
+  "logClear": {
+    "message": "Clear log…"
+  },
+  "logClearConfirm": {
+    "message": "Clear the activity log for this profile? This can’t be undone."
+  },
+  "logColTime": {
+    "message": "Time"
+  },
+  "logColAction": {
+    "message": "Action"
+  },
+  "logColDetails": {
+    "message": "Details"
+  },
+  "logColResult": {
+    "message": "Result"
+  },
+  "logEmptyTitle": {
+    "message": "No activity yet"
+  },
+  "logEmptyBody": {
+    "message": "When Claude does something in Firefox, it shows up here."
+  },
+  "logEmptyFiltered": {
+    "message": "Nothing was blocked or failed."
+  },
+  "logCaption": {
+    "message": "Actions requested in this profile"
+  },
+  "resultOk": {
+    "message": "Done"
+  },
+  "resultBlocked": {
+    "message": "Blocked"
+  },
+  "resultError": {
+    "message": "Failed"
+  },
+  "act_status": {
+    "message": "Checked status"
+  },
+  "act_tabs_list": {
+    "message": "Listed tabs"
+  },
+  "act_tab_open": {
+    "message": "Opened a tab"
+  },
+  "act_tab_close": {
+    "message": "Closed a tab"
+  },
+  "act_tab_select": {
+    "message": "Switched tab"
+  },
+  "act_navigate": {
+    "message": "Went to a page"
+  },
+  "act_reload": {
+    "message": "Reloaded"
+  },
+  "act_get_text": {
+    "message": "Read page text"
+  },
+  "act_read_page": {
+    "message": "Read page structure"
+  },
+  "act_find": {
+    "message": "Searched the page"
+  },
+  "act_click": {
+    "message": "Clicked"
+  },
+  "act_type": {
+    "message": "Typed"
+  },
+  "act_press_key": {
+    "message": "Pressed a key"
+  },
+  "act_scroll": {
+    "message": "Scrolled"
+  },
+  "act_screenshot": {
+    "message": "Took a screenshot"
+  },
+  "act_user_on": {
+    "message": "You turned it on"
+  },
+  "act_user_off": {
+    "message": "You paused it"
+  },
+  "act_user_scope": {
+    "message": "You changed what Claude can use"
+  }
+}

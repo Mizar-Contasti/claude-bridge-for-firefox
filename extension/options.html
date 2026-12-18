@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">Settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="brand">
+        <img src="icons/on.svg" alt="">
+        <div>
+          <div class="brand-sub" data-i18n="extName">Claude Bridge for Firefox</div>
+          <h1 data-i18n="optionsTitle">Settings</h1>
+        </div>
+      </div>
+    </header>
+    <p class="lead" data-i18n="optionsLead"></p>
+
+    <form id="f" novalidate>
+      <section class="card" aria-labelledby="connTitle">
+        <div class="card-head">
+          <h2 id="connTitle" data-i18n="connTitle">Connection</h2>
+          <p><span class="visually-hidden" data-i18n="connStatusLabel">Status:</span>
+            <span id="connPill" class="pill" data-tone="idle" role="status" aria-live="polite"></span></p>
+        </div>
+        <ol class="steps">
+          <li><span data-i18n="setupStep1"></span> <a id="guideLink" href="#" target="_blank" rel="noopener" data-i18n="setupStep1Link">Open the setup guide</a></li>
+          <li><span data-i18n="setupStep2a"></span> <code>npm run token</code></li>
+          <li data-i18n="setupStep3"></li>
+        </ol>
+        <div class="grid-2">
+          <div class="field">
+            <label for="token" data-i18n="tokenLabel">Bridge token</label>
+            <div class="input-row">
+              <input id="token" class="mono" type="password" autocomplete="off" spellcheck="false" aria-describedby="tokenHelp" data-i18n-attr="placeholder:tokenPlaceholder">
+              <button id="toggleToken" class="btn" type="button" aria-controls="token" aria-pressed="false" data-i18n="tokenShow">Show</button>
+            </div>
+            <p id="tokenHelp" class="help" data-i18n="tokenHelp"></p>
+          </div>
+          <div class="field">
+            <label for="port" data-i18n="portLabel">Port</label>
+            <input id="port" type="number" min="1024" max="65535" inputmode="numeric" aria-describedby="portHelp portError">
+            <p id="portHelp" class="help" data-i18n="portHelp"></p>
+            <p id="portError" class="error" data-i18n="portError" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="profileTitle">
+        <h2 id="profileTitle" data-i18n="profileTitle">This profile</h2>
+        <div class="field">
+          <label for="profile" data-i18n="profileLabel">Profile name</label>
+          <input id="profile" type="text" autocomplete="off" aria-describedby="profileHelp" data-i18n-attr="placeholder:profilePlaceholder">
+          <p id="profileHelp" class="help" data-i18n="profileHelp"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="blockedTitle">
+        <h2 id="blockedTitle" data-i18n="blockedTitle">Blocked sites</h2>
+        <div class="field">
+          <label for="extra" data-i18n="blockedLabel">Extra sites Claude must never open</label>
+          <textarea id="extra" class="mono" rows="4" spellcheck="false" aria-describedby="extraHelp" data-i18n-attr="placeholder:blockedPlaceholder"></textarea>
+          <p id="extraHelp" class="help" data-i18n="blockedHelp"></p>
+        </div>
+        <details class="disclosure">
+          <summary data-i18n="builtinSummary">Always blocked</summary>
+          <p class="muted small" data-i18n="builtinPages"></p>
+          <ul id="builtin" class="chips"></ul>
+          <p class="muted small" data-i18n="builtinFields"></p>
+        </details>
+      </section>
+
+      <div class="savebar">
+        <button class="btn primary" type="submit" data-i18n="save">Save changes</button>
+        <span id="saved" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card" aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle" data-i18n="privacyTitle">Privacy</h2>
+      <p class="muted" data-i18n="privacyBody"></p>
+      <p class="mt"><a id="sourceLink" href="#" target="_blank" rel="noopener" data-i18n="sourceLink">Source code and help</a></p>
+    </section>
+
+    <p class="fine" data-i18n="disclaimer"></p>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="blocklist.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

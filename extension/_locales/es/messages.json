@@ -1,0 +1,347 @@
+{
+  "extName": {
+    "message": "Claude Bridge for Firefox"
+  },
+  "extShortName": {
+    "message": "Claude Bridge"
+  },
+  "extDescription": {
+    "message": "Deja que Claude Code use las pestañas que elijas, con un puente en tu propio equipo. Proyecto independiente, no es de Anthropic."
+  },
+  "actionTitleOff": {
+    "message": "Claude Bridge: en pausa"
+  },
+  "actionTitleOn": {
+    "message": "Claude Bridge: Claude está conectado"
+  },
+  "actionTitleWaiting": {
+    "message": "Claude Bridge: activo, esperando a Claude Code"
+  },
+  "actionTitleProblem": {
+    "message": "Claude Bridge: necesita tu atención"
+  },
+  "indicatorLabel": {
+    "message": "Claude está usando esta pestaña"
+  },
+  "popupTitle": {
+    "message": "Claude Bridge"
+  },
+  "popupSubtitle": {
+    "message": "para Claude Code"
+  },
+  "toggleLabel": {
+    "message": "Dejar que Claude use Firefox"
+  },
+  "stateOffTitle": {
+    "message": "En pausa"
+  },
+  "stateOffBody": {
+    "message": "Claude no puede ver ni hacer nada en Firefox. Actívalo cuando lo necesites."
+  },
+  "stateConnectedTitle": {
+    "message": "Conectado"
+  },
+  "stateConnectedBody": {
+    "message": "Claude puede actuar en las pestañas que permitas. Llevan un marco naranja mientras trabaja."
+  },
+  "stateConnectingTitle": {
+    "message": "Conectando…"
+  },
+  "stateConnectingBody": {
+    "message": "Buscando el puente en este equipo."
+  },
+  "stateNoBridgeTitle": {
+    "message": "Esperando a Claude Code"
+  },
+  "stateNoBridgeBody": {
+    "message": "El puente se inicia con Claude Code. Abre Claude Code y esto se conectará solo."
+  },
+  "stateNoTokenTitle": {
+    "message": "Falta el token del puente"
+  },
+  "stateNoTokenBody": {
+    "message": "Firefox necesita el token del puente para poder conectarse."
+  },
+  "stateAuthFailedTitle": {
+    "message": "Token no aceptado"
+  },
+  "stateAuthFailedBody": {
+    "message": "El puente rechazó este token. Cópialo otra vez y pégalo en Ajustes."
+  },
+  "stateNoScopeTitle": {
+    "message": "Elige qué puede usar Claude"
+  },
+  "stateNoScopeBody": {
+    "message": "La pestaña o ventana que elegiste antes ya está cerrada."
+  },
+  "actionOpenSettings": {
+    "message": "Abrir Ajustes"
+  },
+  "actionSetupGuide": {
+    "message": "Guía de instalación"
+  },
+  "actionUseThisTab": {
+    "message": "Usar esta pestaña"
+  },
+  "scopeLegend": {
+    "message": "Claude puede usar"
+  },
+  "scopeTab": {
+    "message": "Esta pestaña"
+  },
+  "scopeWindow": {
+    "message": "Esta ventana"
+  },
+  "scopeAll": {
+    "message": "Todas"
+  },
+  "scopeTabHint": {
+    "message": "Solo esta pestaña y las que Claude abra desde ella."
+  },
+  "scopeWindowHint": {
+    "message": "Todas las pestañas de esta ventana, también las nuevas."
+  },
+  "scopeAllHint": {
+    "message": "Todas las pestañas de todas las ventanas de este perfil."
+  },
+  "scopeCount": {
+    "message": "Pestañas que Claude puede usar: $1"
+  },
+  "scopeProtectedTab": {
+    "message": "Esta página está protegida y Claude no puede usarla. Abre antes una web normal."
+  },
+  "guardTitle": {
+    "message": "Siempre fuera de su alcance"
+  },
+  "guardBody": {
+    "message": "Campos de contraseña, códigos de un solo uso, datos de tarjeta, gestores de contraseñas y las páginas internas de Firefox."
+  },
+  "permTitle": {
+    "message": "El acceso a sitios web está desactivado"
+  },
+  "permBody": {
+    "message": "Sin él, Claude no puede leer páginas ni hacer capturas."
+  },
+  "permButton": {
+    "message": "Permitir acceso a sitios"
+  },
+  "navLog": {
+    "message": "Registro"
+  },
+  "navSettings": {
+    "message": "Ajustes"
+  },
+  "optionsTitle": {
+    "message": "Ajustes"
+  },
+  "optionsLead": {
+    "message": "Claude Bridge conecta este perfil de Firefox con Claude Code mediante un pequeño puente que funciona en tu equipo y solo escucha en 127.0.0.1. No se envía nada a ningún otro servidor."
+  },
+  "disclaimer": {
+    "message": "Proyecto independiente de código abierto. No está afiliado a Anthropic ni cuenta con su respaldo. Claude y Claude Code son marcas de Anthropic."
+  },
+  "connTitle": {
+    "message": "Conexión"
+  },
+  "connStatusLabel": {
+    "message": "Estado:"
+  },
+  "setupStep1": {
+    "message": "Instala el puente y regístralo en Claude Code."
+  },
+  "setupStep1Link": {
+    "message": "Abrir la guía de instalación"
+  },
+  "setupStep2a": {
+    "message": "Muestra tu token: en la carpeta del puente, ejecuta"
+  },
+  "setupStep3": {
+    "message": "Pega el token abajo y guarda."
+  },
+  "tokenLabel": {
+    "message": "Token del puente"
+  },
+  "tokenHelp": {
+    "message": "Impide que otros programas usen el puente. Se guarda solo en este perfil de Firefox."
+  },
+  "tokenPlaceholder": {
+    "message": "Pega aquí el token"
+  },
+  "tokenShow": {
+    "message": "Mostrar"
+  },
+  "tokenHide": {
+    "message": "Ocultar"
+  },
+  "portLabel": {
+    "message": "Puerto"
+  },
+  "portHelp": {
+    "message": "Cámbialo solo si lo cambiaste en el puente. Por defecto: 18777."
+  },
+  "portError": {
+    "message": "Usa un número entre 1024 y 65535."
+  },
+  "profileTitle": {
+    "message": "Este perfil"
+  },
+  "profileLabel": {
+    "message": "Nombre del perfil"
+  },
+  "profileHelp": {
+    "message": "Ayuda a Claude a distinguir tus perfiles de Firefox, por ejemplo «Trabajo» o «Personal»."
+  },
+  "profilePlaceholder": {
+    "message": "Trabajo"
+  },
+  "blockedTitle": {
+    "message": "Sitios bloqueados"
+  },
+  "blockedLabel": {
+    "message": "Sitios extra que Claude nunca debe abrir"
+  },
+  "blockedHelp": {
+    "message": "Un dominio por línea. Incluye sus subdominios."
+  },
+  "blockedPlaceholder": {
+    "message": "banco.ejemplo.com"
+  },
+  "builtinSummary": {
+    "message": "Siempre bloqueado, pongas lo que pongas aquí"
+  },
+  "builtinPages": {
+    "message": "Las páginas internas de Firefox (about:, ajustes, complementos, contraseñas guardadas), las páginas de otras extensiones (incluidos los gestores de contraseñas), los archivos locales y estos sitios:"
+  },
+  "builtinFields": {
+    "message": "En cualquier página: nunca se leen ni se escriben campos de contraseña, códigos de un solo uso ni datos de tarjeta."
+  },
+  "save": {
+    "message": "Guardar cambios"
+  },
+  "saved": {
+    "message": "Guardado."
+  },
+  "savedReconnect": {
+    "message": "Guardado. Reconectando…"
+  },
+  "privacyTitle": {
+    "message": "Privacidad"
+  },
+  "privacyBody": {
+    "message": "Esta extensión no recoge datos. No tiene analítica y solo habla con el puente en 127.0.0.1. El registro de actividad se queda en este perfil."
+  },
+  "sourceLink": {
+    "message": "Código fuente y ayuda"
+  },
+  "logTitle": {
+    "message": "Registro de actividad"
+  },
+  "logLead": {
+    "message": "Las últimas 500 acciones en este perfil, de la más reciente a la más antigua. El puente también guarda su propio registro en tu equipo."
+  },
+  "logFilterAll": {
+    "message": "Todo"
+  },
+  "logFilterProblems": {
+    "message": "Bloqueadas o fallidas"
+  },
+  "logFilterLabel": {
+    "message": "Mostrar"
+  },
+  "logRefresh": {
+    "message": "Actualizar"
+  },
+  "logClear": {
+    "message": "Vaciar registro…"
+  },
+  "logClearConfirm": {
+    "message": "¿Vaciar el registro de actividad de este perfil? No se puede deshacer."
+  },
+  "logColTime": {
+    "message": "Hora"
+  },
+  "logColAction": {
+    "message": "Acción"
+  },
+  "logColDetails": {
+    "message": "Detalles"
+  },
+  "logColResult": {
+    "message": "Resultado"
+  },
+  "logEmptyTitle": {
+    "message": "Aún no hay actividad"
+  },
+  "logEmptyBody": {
+    "message": "Cuando Claude haga algo en Firefox, aparecerá aquí."
+  },
+  "logEmptyFiltered": {
+    "message": "No hay nada bloqueado ni fallido."
+  },
+  "logCaption": {
+    "message": "Acciones pedidas en este perfil"
+  },
+  "resultOk": {
+    "message": "Hecho"
+  },
+  "resultBlocked": {
+    "message": "Bloqueado"
+  },
+  "resultError": {
+    "message": "Falló"
+  },
+  "act_status": {
+    "message": "Consultó el estado"
+  },
+  "act_tabs_list": {
+    "message": "Listó pestañas"
+  },
+  "act_tab_open": {
+    "message": "Abrió una pestaña"
+  },
+  "act_tab_close": {
+    "message": "Cerró una pestaña"
+  },
+  "act_tab_select": {
+    "message": "Cambió de pestaña"
+  },
+  "act_navigate": {
+    "message": "Fue a una página"
+  },
+  "act_reload": {
+    "message": "Recargó"
+  },
+  "act_get_text": {
+    "message": "Leyó el texto"
+  },
+  "act_read_page": {
+    "message": "Leyó la estructura"
+  },
+  "act_find": {
+    "message": "Buscó en la página"
+  },
+  "act_click": {
+    "message": "Hizo clic"
+  },
+  "act_type": {
+    "message": "Escribió"
+  },
+  "act_press_key": {
+    "message": "Pulsó una tecla"
+  },
+  "act_scroll": {
+    "message": "Se desplazó"
+  },
+  "act_screenshot": {
+    "message": "Hizo una captura"
+  },
+  "act_user_on": {
+    "message": "Lo activaste"
+  },
+  "act_user_off": {
+    "message": "Lo pausaste"
+  },
+  "act_user_scope": {
+    "message": "Cambiaste lo que Claude puede usar"
+  }
+}
