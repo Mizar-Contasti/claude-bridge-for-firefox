@@ -135,7 +135,7 @@
     "message": "Ajustes"
   },
   "optionsLead": {
-    "message": "Claude Bridge conecta este perfil de Firefox con Claude Code mediante un pequeño puente que funciona en tu equipo y solo escucha en 127.0.0.1. No se envía nada a ningún otro servidor."
+    "message": "Claude Bridge conecta este perfil de Firefox con Claude Code mediante un pequeño puente que funciona en tu equipo y solo escucha en 127.0.0.1. Después, Claude Code envía lo que lee a su proveedor de IA."
   },
   "disclaimer": {
     "message": "Proyecto independiente de código abierto. No está afiliado a Anthropic ni cuenta con su respaldo. Claude y Claude Code son marcas de Anthropic."
@@ -228,7 +228,7 @@
     "message": "Privacidad"
   },
   "privacyBody": {
-    "message": "Esta extensión no recoge datos. No tiene analítica y solo habla con el puente en 127.0.0.1. El registro de actividad se queda en este perfil."
+    "message": "Cuando Claude lo pide, la extensión pasa la dirección, el título, el contenido y las capturas de las pestañas que permitas al puente en 127.0.0.1, y a ningún otro servidor. Después, Claude Code los envía a su proveedor de IA (normalmente Anthropic). El desarrollador de la extensión no recibe nada y no hay analítica."
   },
   "sourceLink": {
     "message": "Código fuente y ayuda"

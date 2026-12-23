@@ -242,6 +242,28 @@ try {
   const closed = await tool("tab_close", { tabId: openedId });
   check("tab_close", !closed.isError);
 
+  // --- Sitio bloqueado con la pestaña dentro del ámbito: ni dirección completa ni título
+  await tool("navigate", { url: SITE + "/dos?clave=dato-privado" });
+  const visible = await tool("status");
+  check("status muestra dirección y título de una pestaña normal", visible.txt.includes("clave=dato-privado") && visible.txt.includes("Página dos"));
+  const setBlocked = async (list) => {
+    await extPage(`
+        const { settings } = await browser.storage.local.get("settings");
+        await browser.storage.local.set({ settings: { ...settings, extraBlocked: a[0] } });
+        return true;`, [list]);
+    // Guardar ajustes reconecta la extensión: esperamos a que vuelva.
+    await sleep(500);
+    for (let i = 0; i < 30 && !(await tool("status")).txt.includes('"tabs"'); i++) await sleep(300);
+  };
+  await setBlocked(["127.0.0.1"]);
+  const blockedId = setup.tabId;
+  for (const [name, args] of [["status", {}], ["tabs_list", {}], ["tab_select", { tabId: blockedId }], ["get_page_text", {}]]) {
+    const r = await tool(name, args);
+    const leaks = /dato-privado|\/dos|Página dos/.test(r.txt);
+    check(`${name} no revela la dirección ni el título de un sitio bloqueado`, !leaks && /protected page/i.test(r.txt) && r.txt.includes(SITE), leaks ? r.txt.slice(0, 200) : "");
+  }
+  await setBlocked([]);
+
   // --- Segunda sesión de Claude Code (proceso secundario que reutiliza el puente)
   const mcp2 = await mcpClient("e2e-2");
   const r2 = await mcp2.callTool({ name: "get_page_text", arguments: {} });

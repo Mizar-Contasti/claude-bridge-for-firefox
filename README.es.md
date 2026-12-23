@@ -18,7 +18,7 @@ Claude Code ──stdio──▶ server/index.js (MCP) ──WebSocket 127.0.0.1
 - **Siempre se ve**: mientras Claude actúa en una pestaña, esta muestra un marco naranja y la etiqueta «Claude está usando esta pestaña» (desaparecen unos segundos después de la última acción); el icono de la barra está naranja siempre que el interruptor esté activo.
 - **Un interruptor** lo pausa todo.
 - **Siempre fuera de su alcance**: campos de contraseña, códigos de un solo uso, datos de tarjeta, gestores de contraseñas (sus páginas de extensión y sus bóvedas web), las páginas internas de Firefox y los archivos locales.
-- **Solo local**: el puente escucha en `127.0.0.1` y exige un token aleatorio. No se recoge ni se envía ningún dato a otro sitio. Consulta [PRIVACY.md](PRIVACY.md).
+- **Solo local**: el puente escucha en `127.0.0.1` y exige un token aleatorio. La extensión no contacta con ningún otro servidor ni tiene analítica; después, Claude Code envía lo que lee a su proveedor de IA. Consulta [PRIVACY.md](PRIVACY.md).
 - **Todo queda registrado**: en la extensión (últimas 500 acciones por perfil) y en el puente, en `~/.local/state/claude-firefox/acciones.log`.
 - Interfaz en inglés y español, con tema claro y oscuro.
 

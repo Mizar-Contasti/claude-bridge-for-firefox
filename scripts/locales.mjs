@@ -61,7 +61,7 @@ const T = {
 
   // ---------------------------------------------------------------- settings
   optionsTitle: ["Settings", "Ajustes"],
-  optionsLead: ["Claude Bridge connects this Firefox profile to Claude Code through a small bridge that runs on your computer and listens only on 127.0.0.1. Nothing is sent to any other server.", "Claude Bridge conecta este perfil de Firefox con Claude Code mediante un pequeño puente que funciona en tu equipo y solo escucha en 127.0.0.1. No se envía nada a ningún otro servidor."],
+  optionsLead: ["Claude Bridge connects this Firefox profile to Claude Code through a small bridge that runs on your computer and listens only on 127.0.0.1. Claude Code then sends what it reads to its AI provider.", "Claude Bridge conecta este perfil de Firefox con Claude Code mediante un pequeño puente que funciona en tu equipo y solo escucha en 127.0.0.1. Después, Claude Code envía lo que lee a su proveedor de IA."],
   disclaimer: ["Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.", "Proyecto independiente de código abierto. No está afiliado a Anthropic ni cuenta con su respaldo. Claude y Claude Code son marcas de Anthropic."],
   connTitle: ["Connection", "Conexión"],
   connStatusLabel: ["Status:", "Estado:"],
@@ -92,7 +92,7 @@ const T = {
   saved: ["Saved.", "Guardado."],
   savedReconnect: ["Saved. Reconnecting…", "Guardado. Reconectando…"],
   privacyTitle: ["Privacy", "Privacidad"],
-  privacyBody: ["This extension collects no data. It has no analytics and talks only to the bridge on 127.0.0.1. The activity log stays in this profile.", "Esta extensión no recoge datos. No tiene analítica y solo habla con el puente en 127.0.0.1. El registro de actividad se queda en este perfil."],
+  privacyBody: ["When Claude asks, the extension passes the address, title, content and screenshots of the tabs you allow to the bridge on 127.0.0.1, and to no other server. Claude Code then sends them to its AI provider (usually Anthropic). The extension’s developer receives nothing, and there are no analytics.", "Cuando Claude lo pide, la extensión pasa la dirección, el título, el contenido y las capturas de las pestañas que permitas al puente en 127.0.0.1, y a ningún otro servidor. Después, Claude Code los envía a su proveedor de IA (normalmente Anthropic). El desarrollador de la extensión no recibe nada y no hay analítica."],
   sourceLink: ["Source code and help", "Código fuente y ayuda"],
 
   // ---------------------------------------------------------------- activity log

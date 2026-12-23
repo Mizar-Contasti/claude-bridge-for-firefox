@@ -18,7 +18,7 @@ Claude Code ──stdio──▶ server/index.js (MCP) ──WebSocket 127.0.0.1
 - **You can always see it**: while Claude is acting in a tab, that tab shows an orange frame and a “Claude is using this tab” badge (it fades out a few seconds after the last action); the toolbar icon is orange whenever the switch is on.
 - **One switch** pauses everything.
 - **Off-limits, always**: password fields, one-time codes, card numbers, password managers (their extension pages and web vaults), Firefox's own pages and local files.
-- **Local only**: the bridge listens on `127.0.0.1` and requires a random token. No data is collected or sent anywhere else. See [PRIVACY.md](PRIVACY.md).
+- **Local only**: the bridge listens on `127.0.0.1` and requires a random token. The extension contacts no other server and has no analytics; Claude Code then sends what it reads to its AI provider. See [PRIVACY.md](PRIVACY.md).
 - **Everything is logged**: in the extension (last 500 actions per profile) and by the bridge in `~/.local/state/claude-firefox/acciones.log`.
 - English and Spanish interface, light and dark themes.
 

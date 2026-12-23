@@ -11,7 +11,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { Bridge } from "./bridge.js";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const CONFIG_DIR = process.env.CLAUDE_FIREFOX_CONFIG_DIR || path.join(os.homedir(), ".config", "claude-firefox");
 const STATE_DIR = process.env.CLAUDE_FIREFOX_STATE_DIR || path.join(os.homedir(), ".local", "state", "claude-firefox");
 const CONFIG_FILE = path.join(CONFIG_DIR, "config.json");

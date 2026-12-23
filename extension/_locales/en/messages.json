@@ -142,7 +142,7 @@
     "message": "Settings"
   },
   "optionsLead": {
-    "message": "Claude Bridge connects this Firefox profile to Claude Code through a small bridge that runs on your computer and listens only on 127.0.0.1. Nothing is sent to any other server."
+    "message": "Claude Bridge connects this Firefox profile to Claude Code through a small bridge that runs on your computer and listens only on 127.0.0.1. Claude Code then sends what it reads to its AI provider."
   },
   "disclaimer": {
     "message": "Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic."
@@ -235,7 +235,7 @@
     "message": "Privacy"
   },
   "privacyBody": {
-    "message": "This extension collects no data. It has no analytics and talks only to the bridge on 127.0.0.1. The activity log stays in this profile."
+    "message": "When Claude asks, the extension passes the address, title, content and screenshots of the tabs you allow to the bridge on 127.0.0.1, and to no other server. Claude Code then sends them to its AI provider (usually Anthropic). The extension’s developer receives nothing, and there are no analytics."
   },
   "sourceLink": {
     "message": "Source code and help"

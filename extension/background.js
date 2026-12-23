@@ -374,7 +374,23 @@ async function extraBlocked() {
 
 async function assertAllowedPage(tab) {
   const reason = ClaudeBlocklist.blockReason(tab.url, await extraBlocked());
-  if (reason) throw new Refused(`Protected page (${tab.url}): ${reason}`);
+  if (reason) throw new Refused(`Protected page (${safeOrigin(tab.url)}): ${reason}`);
+}
+
+// Solo el sitio (o el protocolo en páginas internas), sin ruta ni parámetros.
+function safeOrigin(url) {
+  try {
+    const u = new URL(url);
+    return u.origin === "null" ? u.protocol : u.origin;
+  } catch {
+    return "";
+  }
+}
+
+// Lo que Claude puede saber de una pestaña: de las páginas protegidas, ni la dirección completa ni el título.
+function visibleTab(t, extra) {
+  if (isBlankish(t.url) || !ClaudeBlocklist.blockReason(t.url, extra)) return { title: t.title, url: t.url };
+  return { title: "(protected page)", url: safeOrigin(t.url), protected: true };
 }
 
 async function assertAllowedUrl(url) {
@@ -417,7 +433,7 @@ function waitForComplete(tabId, timeoutMs = NAV_TIMEOUT_MS) {
 
 async function tabInfo(tabId) {
   const t = await browser.tabs.get(tabId);
-  return { tabId: t.id, windowId: t.windowId, url: t.url, title: t.title, active: t.active, status: t.status };
+  return { tabId: t.id, windowId: t.windowId, ...visibleTab(t, await extraBlocked()), active: t.active, status: t.status };
 }
 
 async function injectContent(tabId) {
@@ -464,17 +480,18 @@ async function handleRequest(method, p) {
   switch (method) {
     case "status": {
       const { enabled, scope } = await getSession();
-      const tabs = enabled ? (await scopedTabs(scope)).map((t) => ({ tabId: t.id, title: t.title, url: t.url, active: t.active })) : [];
+      const extra = await extraBlocked();
+      const tabs = enabled ? (await scopedTabs(scope)).map((t) => ({ tabId: t.id, ...visibleTab(t, extra), active: t.active })) : [];
       return { enabled, scope: describeScope(scope), tabs, version: VERSION };
     }
 
     case "tabs_list": {
       const scope = await requireActive();
       const current = await resolveTabInScope({}).catch(() => null);
+      const extra = await extraBlocked();
       return (await scopedTabs(scope)).map((t) => ({
         tabId: t.id,
-        title: ClaudeBlocklist.blockReason(t.url) ? "(protected page)" : t.title,
-        url: ClaudeBlocklist.blockReason(t.url) ? t.url.split(/[?#]/)[0] : t.url,
+        ...visibleTab(t, extra),
         active: t.active,
         current: current ? current.id === t.id : false,
       }));
@@ -516,7 +533,7 @@ async function handleRequest(method, p) {
         if (p.url === "back") await browser.tabs.goBack(tab.id);
         else await browser.tabs.goForward(tab.id);
         const info = await settleAfterAction(tab.id, before);
-        if (ClaudeBlocklist.blockReason(info.url, await extraBlocked())) return { ...info, title: "(protected page)", warning: "The resulting page is protected; it cannot be read or used." };
+        if (info.protected) return { ...info, warning: "The resulting page is protected; it cannot be read or used." };
         return info;
       }
       await assertAllowedUrl(p.url);

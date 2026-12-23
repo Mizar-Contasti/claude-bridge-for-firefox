@@ -2,43 +2,60 @@
 
 Guía para quien tiene la cuenta de desarrollador. Las claves de API y la contraseña de AMO son tuyas: no las pegues en ningún chat ni archivo del repositorio.
 
-## 0. Antes de empezar
+## 0. Situación y qué ficha usar
 
-- **El repositorio público debe existir primero.** La ficha, los Ajustes de la extensión (`homepage_url`) y la política de privacidad enlazan a
-  `https://github.com/Mizar-Contasti/claude-bridge-for-firefox`. Si eliges otro nombre de repositorio, cámbialo en
-  `extension/manifest.json` (`homepage_url`), `README.md`, `README.es.md`, `PRIVACY.md`, `store/LISTING.md` y `package.json`, y vuelve a generar el `.zip`.
-- El identificador de la extensión es `claude-bridge-for-firefox@mizar-contasti.github.io`. Es nuevo: si antes cargaste la versión
-  personal (`claude-firefox-bridge@personal.local`), quítala de `about:debugging` para no tener dos.
+- La **0.2.0** se envió como **On your own** (no listada) y Mozilla la firmó el 21-dic-2026. No aparece en la tienda.
+- La **0.2.1** es la primera versión **listada** (pública). Cambia el número de versión, la declaración de datos, los textos de privacidad y que Claude ya no ve la dirección completa ni el título de los sitios bloqueados.
+- **Se usa la misma ficha** (Addon 3177939, en el panel `b038958f8f7443dc88c9`). **No crees una nueva**: el identificador
+  `claude-bridge-for-firefox@mizar-contasti.github.io` ya está registrado en ella. AMO guarda el canal por versión, no por ficha.
+- No se puede reutilizar el número 0.2.0: AMO rechaza un número ya subido, aunque fuera en el otro canal.
+- **No pulses «Delete Add-on»**: borraría la ficha y el identificador quedaría inservible para siempre.
+- El repositorio <https://github.com/Mizar-Contasti/claude-bridge-for-firefox> ya es público y la ficha enlaza a él.
+
+### Declaración de datos
+
+El manifiesto declara dos tipos obligatorios, `websiteContent` y `browsingActivity`: para Mozilla, pasar datos a un programa local cuenta como
+transmitirlos. Firefox los muestra al instalar y hay que aceptarlos. Si AMO o un revisor pregunta por los datos, la respuesta es:
+
+- **Sí** transmite datos: contenido de los sitios y actividad de navegación de las pestañas que el usuario permite.
+- **A quién:** solo al puente local en 127.0.0.1. Después, Claude Code los envía a su proveedor de IA.
+- **Para qué:** es la función de la extensión. Nada va al desarrollador; sin analítica, anuncios ni venta de datos.
+
+Fuentes: <https://extensionworkshop.com/documentation/publish/add-on-policies/> y
+<https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/>.
 
 ## 1. Comprobar y empaquetar
 
 ```bash
 cd ~/Proyectos/claude-linux/firefox
-npm run lint:ext        # debe decir: errors 0, warnings 0, notices 0
-npm run test:e2e        # debe decir: 32/32 comprobaciones correctas
-npm run build:ext       # crea dist/claude-bridge-for-firefox-0.2.0.zip
+npm run lint:ext        # errors 0, warnings 0, notices 0
+npm run test:e2e        # todas las comprobaciones correctas
+npm run build:ext       # crea dist/claude-bridge-for-firefox-0.2.1.zip
 ```
 
-## 2. Primer envío (por la web, recomendado para la versión listada)
+## 2. Enviar la 0.2.1 como listada (por la web)
 
-1. Entra en <https://addons.mozilla.org/developers/> con tu cuenta y pulsa **Submit a New Add-on**.
-2. **How to Distribute this Version:** elige **On this site** (pública, listada). Continúa.
-3. **Upload Version:** sube `dist/claude-bridge-for-firefox-0.2.0.zip`.
-   - **Compatible platforms:** marca solo **Firefox** (escritorio). No marques Android: no está probada allí.
-   - Espera a que termine la validación automática (debe salir sin errores).
-4. **Source code:** a la pregunta *"Do you need to submit source code?"* responde **No**. No hay compilación, minificación ni código generado.
-5. **Describe Add-on:** copia los textos en inglés de [`store/LISTING.md`](LISTING.md):
-   - Name, Add-on URL (`claude-bridge-for-firefox`), Summary, Description.
-   - Categories: **Web Development** y **Tabs**.
-   - Support website: la página de *issues* del repositorio. Support email: el que quieras (opcional).
-   - License: **MIT License**.
-   - Privacy policy: marca que tiene política y pega la parte en inglés de [`PRIVACY.md`](../PRIVACY.md).
-   - **Notes to Reviewer:** pega el bloque *Notes to reviewer* de `LISTING.md` y debajo la tabla *Permission justifications*.
-6. Pulsa **Submit Version**. La versión queda *Awaiting Review*. Firmar es automático, pero las versiones listadas pueden pasar además por una revisión humana: puede tardar de horas a varios días. AMO te escribe por correo.
+1. Con tu sesión iniciada en AMO, abre directamente:
+   <https://addons.mozilla.org/en-US/developers/addon/b038958f8f7443dc88c9/versions/submit/distribution?channel=listed>
+   - Si entras por el botón **Upload a New Version**, AMO repite el canal de la última versión (**On your own**) sin preguntar.
+     Pulsa **Change**, junto a ese texto, para llegar a la misma página.
+2. Elige **On this site** → **Continue**. Antes de subir nada, comprueba que la página siguiente dice **On this site**.
+3. **Select a file…** → `dist/claude-bridge-for-firefox-0.2.1.zip`. Espera a la validación, deja marcado solo **Firefox** (no Android) → **Continue**.
+4. **Describe Add-on** (sale porque es la primera versión listada). Copia los textos en inglés de [`store/LISTING.md`](LISTING.md):
+   - **Name:** `Claude Bridge for Firefox`. **Add-on URL:** cambia el código por `claude-bridge-for-firefox`.
+   - **Summary** y **Description**.
+   - **Categories:** **Web Development** y **Tabs** (se permiten dos como máximo).
+   - **Support website:** la página de *issues* del repositorio. **Support email:** opcional; sería público.
+   - **License:** **MIT License**.
+   - **Privacy policy:** marca la casilla (**obligatorio**, porque se transmiten datos) y pega la parte en inglés de [`PRIVACY.md`](../PRIVACY.md).
+   - **Notes to Reviewer:** el bloque *Notes to reviewer* de `LISTING.md` y debajo la tabla *Permission justifications*.
+5. **Source code:** responde **No** y envía.
+6. En **Manage Status & Versions** debe aparecer la 0.2.1 con la etiqueta de listada. Las versiones listadas pueden pasar por revisión humana:
+   puede tardar días, y AMO avisaba el 21-dic de retrasos por las fiestas. El resultado llega por correo.
 
 ## 3. Completar la ficha (mientras espera la revisión)
 
-En **Manage My Submissions** → la extensión → **Edit Product Page**:
+En <https://addons.mozilla.org/en-US/developers/addon/> → la extensión → **Edit Product Page**:
 
 1. **Images → Screenshots:** sube las de `store/screenshots/en/` en orden (01 → 06) con los pies de foto de `LISTING.md`.
 2. Cambia el idioma de la página de edición a **Español** (selector arriba a la derecha) y completa:
@@ -46,21 +63,19 @@ En **Manage My Submissions** → la extensión → **Edit Product Page**:
 3. **Tags:** `automation`, `ai`, `mcp`, `developer tools`, `claude`.
 4. El icono lo toma AMO del manifiesto (`icons/on-128.png`). Si te pide uno aparte, usa `extension/icons/on-128.png`.
 
-## 4. Instalarla en tus 5 perfiles
+## 4. Instalarla en tus perfiles
 
-Cuando AMO la apruebe:
-
-1. En cada perfil, abre la página de la extensión en AMO y pulsa **Add to Firefox**.
-2. Quita la versión temporal de `about:debugging` si la tenías.
-3. Botón de la extensión → **Ajustes** → pega el token (`npm run token`) → **Guardar cambios**. La versión de AMO no lee `local-token.json`, así que el token se pega a mano una vez por perfil.
-4. Pon un nombre a cada perfil (por ejemplo «Personal» o «Trabajo»).
+- **Perfil principal:** ya tiene la 0.2.0 firmada. Como no lleva `update_url`, Firefox busca actualizaciones en AMO y debería pasar a la
+  versión pública cuando se apruebe. Firefox te pedirá aceptar los dos tipos de datos nuevos; hasta entonces puede quedarse en la 0.2.0. Para no esperar: `about:addons` → rueda → **Check for Updates**.
+- **Otros perfiles:** abre la página de la extensión en AMO → **Add to Firefox** → **Ajustes** → pega el token (`npm run token`) → **Guardar cambios**.
+  Pon un nombre a cada perfil (por ejemplo «Personal» o «Trabajo»).
 
 ## 5. Versiones siguientes
 
 1. Sube el número de versión en `extension/manifest.json`, `package.json` y `server/index.js` (`VERSION`).
 2. `npm run lint:ext && npm run test:e2e && npm run build:ext`
 3. Envíala de una de estas dos formas:
-   - **Web:** en tu extensión en AMO → **Upload New Version** → el `.zip` nuevo.
+   - **Web:** en tu extensión en AMO → **Upload a New Version** → comprueba que dice **On this site** → el `.zip` nuevo.
    - **Terminal**, con tus claves de API (créalas en <https://addons.mozilla.org/developers/addon/api/key/>; no las guardes en el repositorio):
 
      ```bash

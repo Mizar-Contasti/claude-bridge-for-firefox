@@ -3,6 +3,8 @@
 Copy-paste texts for the AMO submission form. English is the default locale; Spanish is the translation
 (on AMO: *Edit Product Page* → language selector → *Español*).
 
+First listed version: **0.2.1**, submitted to the existing entry (Addon 3177939; 0.2.0 was unlisted). Steps: [`PUBLICAR.md`](PUBLICAR.md).
+
 ---
 
 ## Basic fields
@@ -47,9 +49,10 @@ Off-limits, always
 • Password fields, one-time codes and card numbers are never read or typed into.
 • Password managers, Firefox's own pages (settings, add-ons, saved passwords), other extensions' pages and local files are blocked. You can block more sites in Settings.
 
-Private by design
-• The extension talks only to a small bridge on your own computer (127.0.0.1), protected by a random token.
-• It collects no data, has no analytics and never contacts any other server.
+What data it passes on
+• When Claude asks, the extension passes website content (page text and structure, form values, screenshots) and browsing activity (tab addresses and titles) from the tabs you allow to a small bridge on your own computer (127.0.0.1), protected by a random token.
+• Claude Code then sends that content to its AI provider (usually Anthropic) to do what you asked. Only allow tabs you are happy to share.
+• The extension itself contacts no other server. Its developer receives nothing, and there are no analytics or ads.
 
 Requires the free, open-source bridge
 This add-on does nothing on its own. It needs the companion bridge (an MCP server for Claude Code, Node.js 20+), which you install from the project page:
@@ -73,9 +76,10 @@ Siempre fuera de su alcance
 • Nunca lee ni escribe campos de contraseña, códigos de un solo uso ni datos de tarjeta.
 • Los gestores de contraseñas, las páginas internas de Firefox (ajustes, complementos, contraseñas guardadas), las páginas de otras extensiones y los archivos locales están bloqueados. Puedes bloquear más sitios en Ajustes.
 
-Privada por diseño
-• La extensión solo habla con un pequeño puente en tu propio equipo (127.0.0.1), protegido por un token aleatorio.
-• No recoge datos, no tiene analítica y nunca contacta con ningún otro servidor.
+Qué datos pasa
+• Cuando Claude lo pide, la extensión pasa contenido de los sitios (texto y estructura de la página, valores de formularios, capturas) y actividad de navegación (direcciones y títulos de las pestañas) de las pestañas que permitas a un pequeño puente en tu propio equipo (127.0.0.1), protegido por un token aleatorio.
+• Después, Claude Code envía ese contenido a su proveedor de IA (normalmente Anthropic) para hacer lo que pediste. Permite solo pestañas que no te importe compartir.
+• La extensión no contacta con ningún otro servidor. Su desarrollador no recibe nada, y no hay analítica ni anuncios.
 
 Necesita el puente, gratuito y de código abierto
 Este complemento no hace nada por sí solo. Necesita el puente (un servidor MCP para Claude Code, Node.js 20+), que se instala desde la página del proyecto:
@@ -113,12 +117,12 @@ Paste into *Notes to reviewer* (it is also a good reference if a reviewer asks).
 | `alarms` | Only while the switch is on: two 30-second alarms (offset by 15 s) keep the MV3 background page loaded so its WebSocket to the local bridge stays open, and reconnect it if Claude Code restarts. Both are cleared when the user pauses the extension. |
 | Host permission `<all_urls>` | The user decides at run time which tab, window or all tabs Claude may use, so the extension cannot know the sites in advance. It is needed to inject `content.js` and to capture screenshots (`tabs.captureTab`) in those tabs. Non-http(s) pages, password managers, addons.mozilla.org and Firefox accounts are blocked in code (`blocklist.js`). If the user withholds this permission, the popup explains what will not work and offers to grant it. |
 | `content_security_policy` with `connect-src ws://127.0.0.1:*` | The only network destination is the local bridge on loopback. A custom CSP is required because the default MV3 CSP's `upgrade-insecure-requests` would rewrite `ws://127.0.0.1` to `wss://`. |
-| `data_collection_permissions: none` | The extension collects and transmits no data. |
+| `data_collection_permissions`: `websiteContent`, `browsingActivity` (required) | Both are the add-on's single purpose: on request, page text, structure, form values and screenshots (`websiteContent`) and tab URLs and titles (`browsingActivity`) of the allowed tabs go to the local bridge on 127.0.0.1, and from there to Claude Code. They are required, not optional, because nothing works without them. The user's own clicks and keystrokes are not monitored, so `websiteActivity` is not declared. The add-on also tells the bridge its version, the profile name and the chosen scope, only to run the connection; there are no analytics. |
 
 ## Notes to reviewer
 
 ```
-Claude Bridge lets the user's local Claude Code session (a command-line tool) drive tabs the user explicitly allows. It only talks to a companion bridge on ws://127.0.0.1 (open source, same repository), authenticated with a random token. No remote servers, no analytics, no remote code, no minified or generated code: the files in the package are the source (there is no build step).
+Claude Bridge lets the user's local Claude Code session (a command-line tool) drive tabs the user explicitly allows. It only talks to a companion bridge on ws://127.0.0.1 (open source, same repository), authenticated with a random token. Website content and browsing activity from the allowed tabs are passed to that bridge and declared in data_collection_permissions; Claude Code then sends them to the user's AI provider. The add-on itself contacts no remote servers: no analytics, no remote code, no minified or generated code: the files in the package are the source (there is no build step).
 
 How to test
 1. git clone https://github.com/Mizar-Contasti/claude-bridge-for-firefox && cd claude-bridge-for-firefox && npm install
